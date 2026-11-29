@@ -235,7 +235,11 @@ class Coordinator(DataUpdateCoordinator[DeviceStatus]):
             raise HomeAssistantError("Device is not connected")
         try:
             async with asyncio.timeout(COMMAND_TIMEOUT):
-                await self.client.set_control_value(key, value)
+                if not await self.client.set_control_value(key, value):
+                    self._schedule_reconnect()
+                    raise HomeAssistantError(
+                        "Purifier rejected control command"
+                    )
         except TimeoutError:
             self._schedule_reconnect()
             raise
@@ -246,7 +250,11 @@ class Coordinator(DataUpdateCoordinator[DeviceStatus]):
             raise HomeAssistantError("Device is not connected")
         try:
             async with asyncio.timeout(COMMAND_TIMEOUT):
-                await self.client.set_control_values(data=data)
+                if not await self.client.set_control_values(data=data):
+                    self._schedule_reconnect()
+                    raise HomeAssistantError(
+                        "Purifier rejected control commands"
+                    )
         except TimeoutError:
             self._schedule_reconnect()
             raise
