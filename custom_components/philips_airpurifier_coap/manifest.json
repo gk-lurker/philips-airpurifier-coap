@@ -1,7 +1,7 @@
 {
   "domain": "philips_airpurifier_coap",
   "name": "Philips AirPurifier (with CoAP)",
-  "codeowners": ["@foXaCe"],
+  "codeowners": ["@gk-lurker"],
   "config_flow": true,
   "dependencies": ["frontend", "http", "ssdp"],
   "dhcp": [
@@ -27,10 +27,10 @@
       "registered_devices": true
     }
   ],
-  "documentation": "https://github.com/foXaCe/philips-airpurifier-coap",
+  "documentation": "https://github.com/gk-lurker/philips-airpurifier-coap",
   "integration_type": "device",
   "iot_class": "local_push",
-  "issue_tracker": "https://github.com/foXaCe/philips-airpurifier-coap/issues",
+  "issue_tracker": "https://github.com/gk-lurker/philips-airpurifier-coap/issues",
   "loggers": ["coap", "getmac"],
   "quality_scale": "gold",
   "requirements": ["aiocoap>=0.4.17,<0.5", "getmac==0.9.6", "pycryptodomex>=3.20.0"],
@@ -39,5 +39,5 @@
       "st": "urn:philips-com:device:DiProduct:1"
     }
   ],
-  "version": "0.42.1"
+  "version": "0.42.1.1"
 }
